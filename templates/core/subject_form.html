@@ -1,0 +1,162 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="min-h-screen py-8">
+    <div class="max-w-2xl mx-auto">
+        <!-- Header -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900">{{ title }}</h1>
+            <p class="mt-2 text-gray-600">
+                {% if 'Ajouter' in title %}
+                    Créer une nouvelle matière dans le système
+                {% else %}
+                    Modifier les informations de la matière
+                {% endif %}
+            </p>
+        </div>
+
+        <!-- Form Card -->
+        <div class="bg-white shadow-xl rounded-xl overflow-hidden">
+            <div class="px-6 py-4 bg-warning-600 border-b border-warning-700">
+                <h2 class="text-xl font-semibold text-white">
+                    {% if 'Ajouter' in title %}
+                        <i class="fas fa-plus-circle mr-2"></i>Nouvelle Matière
+                    {% else %}
+                        <i class="fas fa-edit mr-2"></i>Modifier Matière
+                    {% endif %}
+                </h2>
+            </div>
+            <div class="p-6">
+                <form method="post" class="space-y-6">
+                    {% csrf_token %}
+                    
+                    <!-- Subject Name -->
+                    <div>
+                        <label for="id_name" class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-book mr-2 text-warning-500"></i>Nom de la matière
+                        </label>
+                        <input 
+                            type="text" 
+                            name="name" 
+                            id="id_name"
+                            value="{{ form.name.value|default:'' }}"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-warning-500 focus:border-warning-500 form-input-focus"
+                            placeholder="EX: Mathématiques, Physique, Histoire"
+                            required
+                        >
+                        {% if form.name.errors %}
+                            <p class="mt-1 text-sm text-danger-600">{{ form.name.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <!-- Code -->
+                    <div>
+                        <label for="id_code" class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-barcode mr-2 text-warning-500"></i>Code
+                        </label>
+                        <input 
+                            type="text" 
+                            name="code" 
+                            id="id_code"
+                            value="{{ form.code.value|default:'' }}"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-warning-500 focus:border-warning-500 form-input-focus"
+                            placeholder="EX: MATH, PHY, HIST"
+                            maxlength="10"
+                            required
+                        >
+                        {% if form.code.errors %}
+                            <p class="mt-1 text-sm text-danger-600">{{ form.code.errors.0 }}</p>
+                        {% endif %}
+                        <p class="mt-1 text-xs text-gray-500">Code unique pour identifier la matière</p>
+                    </div>
+
+                    <!-- Coefficient -->
+                    <div>
+                        <label for="id_coefficient" class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-weight mr-2 text-warning-500"></i>Coefficient
+                        </label>
+                        <input 
+                            type="number" 
+                            name="coefficient" 
+                            id="id_coefficient"
+                            value="{{ form.coefficient.value|default:'1.0' }}"
+                            step="0.1"
+                            min="0.1"
+                            max="10"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-warning-500 focus:border-warning-500 form-input-focus"
+                            placeholder="1.0"
+                            required
+                        >
+                        {% if form.coefficient.errors %}
+                            <p class="mt-1 text-sm text-danger-600">{{ form.coefficient.errors.0 }}</p>
+                        {% endif %}
+                        <p class="mt-1 text-xs text-gray-500">Poids de la matière dans le calcul des moyennes</p>
+                    </div>
+
+                    <!-- Description -->
+                    <div>
+                        <label for="id_description" class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-align-left mr-2 text-warning-500"></i>Description
+                        </label>
+                        <textarea 
+                            name="description" 
+                            id="id_description"
+                            rows="4"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-warning-500 focus:border-warning-500 form-input-focus"
+                            placeholder="Description détaillée de la matière (optionnel)"
+                        >{{ form.description.value|default:'' }}</textarea>
+                        {% if form.description.errors %}
+                            <p class="mt-1 text-sm text-danger-600">{{ form.description.errors.0 }}</p>
+                        {% endif %}
+                        <p class="mt-1 text-xs text-gray-500">Optionnel - Décrivez le programme, les objectifs, etc.</p>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="flex justify-end space-x-4 pt-6 border-t border-gray-200">
+                        <a href="{% url 'core:subject_list' %}" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors duration-200">
+                            <i class="fas fa-times mr-2"></i>Annuler
+                        </a>
+                        <button type="submit" class="px-6 py-2 bg-warning-600 border border-transparent rounded-lg text-white font-medium hover:bg-warning-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-warning-500 transition-all duration-200 transform hover:scale-[1.02]">
+                            <i class="fas fa-save mr-2"></i>
+                            {% if 'Ajouter' in title %}
+                                Ajouter la matière
+                            {% else %}
+                                Enregistrer les modifications
+                            {% endif %}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <a href="{% url 'core:subject_list' %}" class="flex items-center p-4 bg-white rounded-lg shadow hover:shadow-md transition-shadow duration-200">
+                <i class="fas fa-list text-warning-500 mr-3"></i>
+                <div>
+                    <p class="text-sm text-gray-600">Voir toutes les</p>
+                    <p class="font-semibold text-gray-900">Matières</p>
+                </div>
+            </a>
+            
+            <a href="{% url 'core:teacher_list' %}" class="flex items-center p-4 bg-white rounded-lg shadow hover:shadow-md transition-shadow duration-200">
+                <i class="fas fa-chalkboard-teacher text-success-500 mr-3"></i>
+                <div>
+                    <p class="text-sm text-gray-600">Voir tous les</p>
+                    <p class="font-semibold text-gray-900">Professeurs</p>
+                </div>
+            </a>
+            
+            <a href="{% url 'core:classe_list' %}" class="flex items-center p-4 bg-white rounded-lg shadow hover:shadow-md transition-shadow duration-200">
+                <i class="fas fa-school text-info-500 mr-3"></i>
+                <div>
+                    <p class="text-sm text-gray-600">Voir toutes les</p>
+                    <p class="font-semibold text-gray-900">Classes</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

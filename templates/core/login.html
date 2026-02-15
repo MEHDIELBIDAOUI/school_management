@@ -1,0 +1,209 @@
+{% extends 'base.html' %}
+
+{% block title %}Connexion - EduManager{% endblock %}
+
+{% block content %}
+<div class="min-h-[80vh] flex items-center justify-center relative overflow-hidden">
+    <!-- Background Decor -->
+    <div class="absolute top-0 left-0 w-full h-full -z-10">
+        <div
+            class="absolute top-10 left-10 w-96 h-96 bg-primary-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob">
+        </div>
+        <div
+            class="absolute top-10 right-10 w-96 h-96 bg-secondary-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000">
+        </div>
+        <div
+            class="absolute -bottom-8 left-20 w-96 h-96 bg-primary-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000">
+        </div>
+    </div>
+
+    <div
+        class="max-w-md w-full glass-effect rounded-2xl shadow-2xl p-8 space-y-8 border border-white/40 transform transition-all duration-300 hover:shadow-glass">
+        <!-- Header -->
+        <div class="text-center">
+            <div
+                class="mx-auto h-20 w-20 bg-gradient-to-br from-primary-500 to-primary-700 rounded-2xl flex items-center justify-center shadow-lg transform rotate-3 hover:rotate-6 transition-transform duration-300">
+                <i class="fas fa-graduation-cap text-3xl text-white"></i>
+            </div>
+            <h2 class="mt-6 text-3xl font-bold text-secondary-900 tracking-tight">
+                Bienvenue
+            </h2>
+            <p class="mt-2 text-sm text-secondary-500 font-medium">
+                Connectez-vous pour accéder à votre espace
+            </p>
+        </div>
+
+        <!-- Login Form -->
+        <form class="space-y-6" method="post">
+            {% csrf_token %}
+
+            <div class="space-y-5">
+                <div>
+                    <label for="username" class="block text-sm font-semibold text-secondary-700 mb-1.5 ml-1">
+                        Nom d'utilisateur
+                    </label>
+                    <div class="relative group">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i
+                                class="fas fa-user text-secondary-400 group-focus-within:text-primary-500 transition-colors"></i>
+                        </div>
+                        <input id="username" name="username" type="text" required
+                            class="block w-full pl-10 pr-3 py-3 border border-secondary-200 rounded-xl leading-5 bg-white/50 placeholder-secondary-400 focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500 focus:bg-white transition-all duration-200 sm:text-sm shadow-sm"
+                            placeholder="Entrez votre identifiant">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="password" class="block text-sm font-semibold text-secondary-700 mb-1.5 ml-1">
+                        Mot de passe
+                    </label>
+                    <div class="relative group">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i
+                                class="fas fa-lock text-secondary-400 group-focus-within:text-primary-500 transition-colors"></i>
+                        </div>
+                        <input id="password" name="password" type="password" required
+                            class="block w-full pl-10 pr-3 py-3 border border-secondary-200 rounded-xl leading-5 bg-white/50 placeholder-secondary-400 focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500 focus:bg-white transition-all duration-200 sm:text-sm shadow-sm"
+                            placeholder="Entrez votre mot de passe">
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <input id="remember-me" name="remember-me" type="checkbox"
+                        class="h-4 w-4 text-primary-600 focus:ring-primary-500 border-secondary-300 rounded cursor-pointer">
+                    <label for="remember-me" class="ml-2 block text-sm text-secondary-600 cursor-pointer select-none">
+                        Se souvenir de moi
+                    </label>
+                </div>
+                <div class="text-sm">
+                    <a href="{% url 'core:signup' %}"
+                        class="font-medium text-primary-600 hover:text-primary-500 transition-colors">
+                        Créer un compte
+                    </a>
+                </div>
+            </div>
+
+            <button type="submit"
+                class="group w-full flex justify-center py-3.5 px-4 border border-transparent text-sm font-semibold rounded-xl text-white bg-gradient-to-r from-primary-600 to-primary-800 hover:from-primary-700 hover:to-primary-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-all duration-300 shadow-lg hover:shadow-primary-500/30 transform hover:-translate-y-0.5">
+                <span class="absolute left-0 inset-y-0 flex items-center pl-3">
+                    <i class="fas fa-arrow-right text-primary-300 group-hover:text-white transition-colors"></i>
+                </span>
+                Se connecter
+            </button>
+        </form>
+
+        <!-- Demo Accounts -->
+        <div class="pt-2">
+            <div class="relative">
+                <div class="absolute inset-0 flex items-center">
+                    <div class="w-full border-t border-secondary-200"></div>
+                </div>
+                <div class="relative flex justify-center text-sm">
+                    <span class="px-2 bg-white/80 text-secondary-500 text-xs uppercase tracking-wider font-semibold">
+                        Comptes Démo
+                    </span>
+                </div>
+            </div>
+
+            <div class="mt-4 grid grid-cols-3 gap-3">
+                <button type="button"
+                    class="demo-btn group flex flex-col items-center justify-center p-2 rounded-xl bg-white border border-secondary-200 hover:border-primary-300 hover:bg-primary-50 transition-all duration-200"
+                    data-user="admin" data-pass="admin123">
+                    <div
+                        class="w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center mb-1 group-hover:bg-primary-200 transition-colors">
+                        <i class="fas fa-user-shield text-primary-600 text-xs"></i>
+                    </div>
+                    <span class="text-[10px] font-medium text-secondary-600 uppercase">Admin</span>
+                </button>
+                <!-- Teacher -->
+                <div class="space-y-2">
+                    <button type="button" onclick="fillLogin('bennani.karim', 'teacher123')"
+                        class="w-full flex flex-col items-center p-3 rounded-xl border border-secondary-200 hover:border-primary-500 hover:bg-primary-50 group transition-all duration-200">
+                        <div
+                            class="w-10 h-10 rounded-full bg-secondary-100 group-hover:bg-white flex items-center justify-center mb-2 transition-colors">
+                            <i class="fas fa-chalkboard-teacher text-primary-600 text-xs"></i>
+                        </div>
+                        <span class="text-[10px] font-medium text-secondary-600 uppercase">Prof</span>
+                    </button>
+                </div>
+
+                <!-- Student -->
+                <div class="space-y-2">
+                    <button type="button" onclick="fillLogin('alami.sara', 'student123')"
+                        class="w-full flex flex-col items-center p-3 rounded-xl border border-secondary-200 hover:border-warning-500 hover:bg-warning-50 group transition-all duration-200">
+                        <div
+                            class="w-10 h-10 rounded-full bg-secondary-100 group-hover:bg-white flex items-center justify-center mb-2 transition-colors">
+                            <i class="fas fa-user-graduate text-warning-600 text-xs"></i>
+                        </div>
+                        <span class="text-[10px] font-medium text-secondary-600 uppercase">Éleve</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    @keyframes blob {
+        0% {
+            transform: translate(0px, 0px) scale(1);
+        }
+
+        33% {
+            transform: translate(30px, -50px) scale(1.1);
+        }
+
+        66% {
+            transform: translate(-20px, 20px) scale(0.9);
+        }
+
+        100% {
+            transform: translate(0px, 0px) scale(1);
+        }
+    }
+
+    .animate-blob {
+        animation: blob 7s infinite;
+    }
+
+    .animation-delay-2000 {
+        animation-delay: 2s;
+    }
+
+    .animation-delay-4000 {
+        animation-delay: 4s;
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Auto-fill demo account logic
+        const demoButtons = document.querySelectorAll('.demo-btn');
+        demoButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                const username = this.dataset.user;
+                const password = this.dataset.pass;
+
+                const userInput = document.getElementById('username');
+                const passInput = document.getElementById('password');
+
+                userInput.value = username;
+                passInput.value = password;
+
+                // Visual feedback
+                userInput.parentElement.classList.add('ring-2', 'ring-primary-500');
+                passInput.parentElement.classList.add('ring-2', 'ring-primary-500');
+
+                setTimeout(() => {
+                    userInput.parentElement.classList.remove('ring-2', 'ring-primary-500');
+                    passInput.parentElement.classList.remove('ring-2', 'ring-primary-500');
+                }, 500);
+            });
+        });
+    });
+</script>
+{% endblock %}

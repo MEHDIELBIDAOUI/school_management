@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Mes Classes - EduManager{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="mb-8">
+    <h1 class="text-3xl font-bold text-secondary-900 tracking-tight">Mes Classes</h1>
+    <p class="mt-2 text-secondary-500">Liste des classes dont vous êtes responsable ou intervenant.</p>
+</div>
+
+<!-- Classes Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for classe in teacher.classes.all %}
+    <div
+        class="glass-effect rounded-2xl overflow-hidden shadow-sm hover:shadow-glass hover:-translate-y-1 transition-all duration-300 group">
+        <div class="h-2 bg-gradient-to-r from-primary-400 to-primary-600"></div>
+        <div class="p-6">
+            <div class="flex justify-between items-start mb-4">
+                <div
+                    class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center text-primary-600 group-hover:bg-primary-600 group-hover:text-white transition-colors duration-300">
+                    <i class="fas fa-users text-xl"></i>
+                </div>
+                <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-bold bg-secondary-100 text-secondary-700">
+                    {{ classe.level }}
+                </span>
+            </div>
+
+            <h3 class="text-xl font-bold text-secondary-900 mb-2">{{ classe.name }}</h3>
+            <p class="text-sm text-secondary-500 mb-6 line-clamp-2">
+                {% if classe.description %}
+                {{ classe.description }}
+                {% else %}
+                Aucune description disponible.
+                {% endif %}
+            </p>
+
+            <div class="border-t border-secondary-100 pt-4 flex justify-between items-center">
+                <div class="text-sm text-secondary-500">
+                    <i class="fas fa-user-graduate mr-1"></i>
+                    <span class="font-semibold text-secondary-900">{{ classe.student_set.count }}</span> Étudiants
+                </div>
+                <a href="{% url 'core:classe_detail' classe.pk %}"
+                    class="text-sm font-medium text-primary-600 hover:text-primary-700 flex items-center">
+                    Voir détails <i class="fas fa-arrow-right ml-1"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-span-full text-center py-16 glass-effect rounded-2xl">
+        <div
+            class="w-20 h-20 bg-secondary-100 rounded-full flex items-center justify-center mx-auto mb-6 text-secondary-400">
+            <i class="fas fa-chalkboard text-3xl"></i>
+        </div>
+        <h3 class="text-lg font-bold text-secondary-900 mb-2">Aucune classe attribuée</h3>
+        <p class="text-secondary-500">Vous n'avez pas encore de classes assignées pour ce semestre.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

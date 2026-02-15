@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="min-h-screen py-8">
+    <div class="max-w-2xl mx-auto">
+        <!-- Header -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900">{{ title }}</h1>
+            <p class="mt-2 text-gray-600">
+                {% if 'Ajouter' in title %}
+                Planifier une nouvelle séance de cours
+                {% else %}
+                Modifier les détails de la séance
+                {% endif %}
+            </p>
+        </div>
+
+        <!-- Form Card -->
+        <div class="bg-white shadow-xl rounded-xl overflow-hidden">
+            <div class="px-6 py-4 bg-primary-600 border-b border-primary-700">
+                <h2 class="text-xl font-semibold text-white">
+                    {% if 'Ajouter' in title %}
+                    <i class="fas fa-plus-circle mr-2"></i>Nouvelle Séance
+                    {% else %}
+                    <i class="fas fa-edit mr-2"></i>Modifier Séance
+                    {% endif %}
+                </h2>
+            </div>
+            <div class="p-6">
+                <form method="post" class="space-y-6">
+                    {% csrf_token %}
+
+                    <!-- Class -->
+                    <div>
+                        <label for="id_classe" class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-school mr-2 text-primary-500"></i>Classe
+                        </label>
+                        {{ form.classe }}
+                        {% if form.classe.errors %}
+                        <p class="mt-1 text-sm text-danger-600">{{ form.classe.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <!-- Subject -->
+                    <div>
+                        <label for="id_subject" class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-book mr-2 text-primary-500"></i>Matière
+                        </label>
+                        {{ form.subject }}
+                        {% if form.subject.errors %}
+                        <p class="mt-1 text-sm text-danger-600">{{ form.subject.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <!-- Teacher -->
+                    <div>
+                        <label for="id_teacher" class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-chalkboard-teacher mr-2 text-primary-500"></i>Professeur
+                        </label>
+                        {{ form.teacher }}
+                        {% if form.teacher.errors %}
+                        <p class="mt-1 text-sm text-danger-600">{{ form.teacher.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <!-- Day -->
+                    <div>
+                        <label for="id_day" class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-calendar-day mr-2 text-primary-500"></i>Jour
+                        </label>
+                        {{ form.day }}
+                        {% if form.day.errors %}
+                        <p class="mt-1 text-sm text-danger-600">{{ form.day.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <!-- Time Range -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="id_start_time" class="block text-sm font-medium text-gray-700 mb-2">
+                                <i class="far fa-clock mr-2 text-primary-500"></i>Heure de début
+                            </label>
+                            <input type="time" name="start_time" id="id_start_time"
+                                value="{{ form.start_time.value|default:''|time:'H:i' }}"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 form-input-focus"
+                                required>
+                            {% if form.start_time.errors %}
+                            <p class="mt-1 text-sm text-danger-600">{{ form.start_time.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+
+                        <div>
+                            <label for="id_end_time" class="block text-sm font-medium text-gray-700 mb-2">
+                                <i class="fas fa-history mr-2 text-primary-500"></i>Heure de fin
+                            </label>
+                            <input type="time" name="end_time" id="id_end_time"
+                                value="{{ form.end_time.value|default:''|time:'H:i' }}"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 form-input-focus"
+                                required>
+                            {% if form.end_time.errors %}
+                            <p class="mt-1 text-sm text-danger-600">{{ form.end_time.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Room -->
+                    <div>
+                        <label for="id_room" class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-map-marker-alt mr-2 text-primary-500"></i>Salle
+                        </label>
+                        <input type="text" name="room" id="id_room" value="{{ form.room.value|default:'' }}"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 form-input-focus"
+                            placeholder="Ex: Salle 101, Labo 2" required>
+                        {% if form.room.errors %}
+                        <p class="mt-1 text-sm text-danger-600">{{ form.room.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="flex justify-end space-x-4 pt-6 border-t border-gray-200">
+                        <a href="{% url 'core:schedule_list' %}"
+                            class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors duration-200">
+                            <i class="fas fa-times mr-2"></i>Annuler
+                        </a>
+                        <button type="submit"
+                            class="px-6 py-2 bg-primary-600 border border-transparent rounded-lg text-white font-medium hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-all duration-200 transform hover:scale-[1.02]">
+                            <i class="fas fa-save mr-2"></i>
+                            {% if 'Ajouter' in title %}
+                            Ajouter la séance
+                            {% else %}
+                            Enregistrer les modifications
+                            {% endif %}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Style select elements manually to match theme since we're using raw form access
+    document.addEventListener('DOMContentLoaded', function () {
+        const selects = document.querySelectorAll('select');
+        selects.forEach(select => {
+            select.classList.add('w-full', 'px-3', 'py-2', 'border', 'border-gray-300', 'rounded-lg', 'focus:ring-2', 'focus:ring-primary-500', 'focus:border-primary-500', 'form-select', 'bg-white');
+        });
+    });
+</script>
+{% endblock %}

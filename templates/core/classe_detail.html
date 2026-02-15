@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+
+{% block title %}Détail de la Classe - {{ classe.name }} - EduManager{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="mb-8 flex flex-col md:flex-row md:items-center md:justify-between">
+    <div>
+        <h1 class="text-3xl font-bold text-secondary-900 tracking-tight">Détail de la Classe</h1>
+        <p class="mt-2 text-secondary-500">Informations et liste des élèves pour {{ classe.name }}</p>
+    </div>
+    <div class="mt-4 md:mt-0 flex space-x-3">
+        <a href="{% url 'core:classe_list' %}"
+            class="inline-flex items-center px-4 py-2 rounded-xl bg-white border border-secondary-200 text-secondary-700 font-bold shadow-sm hover:bg-secondary-50 hover:border-secondary-300 transition-all duration-200">
+            <i class="fas fa-arrow-left mr-2"></i> Retour à la liste
+        </a>
+        {% if user.user_type == 'admin' %}
+        <a href="{% url 'core:classe_edit' classe.pk %}"
+            class="inline-flex items-center px-4 py-2 rounded-xl bg-primary-600 text-white font-bold shadow-lg shadow-primary-200 hover:bg-primary-700 hover:shadow-primary-300 transform hover:-translate-y-0.5 transition-all duration-200">
+            <i class="fas fa-edit mr-2"></i> Modifier
+        </a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <!-- Class Info Card -->
+    <div class="lg:col-span-1">
+        <div class="glass-effect rounded-2xl p-6 shadow-sm sticky top-8">
+            <div class="flex flex-col items-center text-center">
+                <div
+                    class="w-24 h-24 rounded-full bg-secondary-100 flex items-center justify-center text-secondary-600 text-3xl font-bold mb-4">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h2 class="text-xl font-bold text-secondary-900">{{ classe.name }}</h2>
+                <p class="text-sm text-secondary-500 mb-6">{{ classe.level }}</p>
+
+                <div class="w-full space-y-4 text-left">
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-secondary-50">
+                        <span class="text-xs font-semibold text-secondary-500 uppercase">Nombre d'élèves</span>
+                        <span class="text-sm font-bold text-secondary-900">{{ students.count }}</span>
+                    </div>
+                    {% if classe.description %}
+                    <div class="p-3 rounded-xl bg-secondary-50">
+                        <span class="block text-xs font-semibold text-secondary-500 uppercase mb-1">Description</span>
+                        <p class="text-sm text-secondary-900">{{ classe.description }}</p>
+                    </div>
+                    {% endif %}
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-secondary-50">
+                        <span class="text-xs font-semibold text-secondary-500 uppercase">Créé le</span>
+                        <span class="text-sm font-bold text-secondary-900 truncate ml-2">{{ classe.created_at|date:"d M Y" }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student List -->
+    <div class="lg:col-span-2">
+        <div class="glass-effect rounded-2xl overflow-hidden shadow-sm">
+            <div class="px-6 py-4 border-b border-secondary-100 flex justify-between items-center bg-secondary-50/50">
+                <h3 class="text-lg font-bold text-secondary-900">Liste des Élèves</h3>
+                <span class="w-8 h-8 rounded-lg bg-primary-100 flex items-center justify-center text-primary-600">
+                    <i class="fas fa-user-graduate"></i>
+                </span>
+            </div>
+            <div class="p-0">
+                {% if students %}
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-secondary-100">
+                        <thead class="bg-secondary-50/30">
+                            <tr>
+                                <th
+                                    class="px-6 py-3 text-left text-xs font-semibold text-secondary-500 uppercase tracking-wider">
+                                    Élève</th>
+                                <th
+                                    class="px-6 py-3 text-left text-xs font-semibold text-secondary-500 uppercase tracking-wider">
+                                    Matricule</th>
+                                <th
+                                    class="px-6 py-3 text-left text-xs font-semibold text-secondary-500 uppercase tracking-wider">
+                                    Email</th>
+                                <th
+                                    class="px-6 py-3 text-right text-xs font-semibold text-secondary-500 uppercase tracking-wider">
+                                    Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-secondary-100">
+                            {% for student in students %}
+                            <tr class="hover:bg-primary-50/30 transition-colors group">
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="flex items-center">
+                                        <div
+                                            class="h-8 w-8 rounded-full bg-secondary-200 flex items-center justify-center text-secondary-600 font-bold text-xs mr-3">
+                                            {{ student.user.username|make_list|first|upper }}
+                                        </div>
+                                        <div class="text-sm font-medium text-secondary-900">
+                                            {% if student.user.get_full_name %}
+                                            {{ student.user.get_full_name }}
+                                            {% else %}
+                                            {{ student.user.username }}
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-secondary-500">
+                                    <span
+                                        class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-100 text-secondary-800">
+                                        {{ student.student_number }}
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-secondary-500">
+                                    {{ student.user.email }}
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                    <a href="{% url 'core:student_detail' student.pk %}"
+                                        class="text-primary-600 hover:text-primary-900 font-bold hover:underline">
+                                        Voir profil
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="p-12 text-center">
+                    <div
+                        class="w-16 h-16 bg-secondary-100 rounded-full flex items-center justify-center mx-auto mb-4 text-secondary-400">
+                        <i class="fas fa-user-slash text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-secondary-900 mb-2">Aucun élève inscrit</h3>
+                    <p class="text-secondary-500">Il n'y a pas encore d'élèves dans cette classe.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

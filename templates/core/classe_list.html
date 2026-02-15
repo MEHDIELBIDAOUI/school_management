@@ -1,0 +1,185 @@
+{% extends 'base.html' %}
+
+{% block title %}Liste des Classes{% endblock %}
+
+{% block content %}
+<div class="min-h-screen py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Header -->
+        <div class="mb-8 flex justify-between items-center">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">Liste des Classes</h1>
+                <p class="mt-2 text-gray-600">Gestion de toutes les classes de l'établissement</p>
+            </div>
+            <a href="{% url 'core:classe_add' %}"
+                class="inline-flex items-center px-4 py-2 bg-info-600 border border-transparent rounded-lg text-white font-medium hover:bg-info-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-info-500 transition-all duration-200 transform hover:scale-[1.02]">
+                <i class="fas fa-plus mr-2"></i>
+                Créer une classe
+            </a>
+        </div>
+
+        <!-- Classes Grid -->
+        {% if classes %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for classe in classes %}
+            <div
+                class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden card-hover">
+                <!-- Header -->
+                <div class="bg-info-600 px-6 py-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-semibold text-white">{{ classe.name }}</h3>
+                        <div class="flex space-x-2">
+                            <a href="{% url 'core:classe_edit' classe.pk %}"
+                                class="text-white hover:text-info-200 transition-colors" title="Modifier">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a href="{% url 'core:classe_delete' classe.pk %}"
+                                class="text-white hover:text-info-200 transition-colors" title="Supprimer"
+                                data-confirm="Êtes-vous sûr de vouloir supprimer cette classe ?">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content -->
+                <div class="p-6">
+                    <div class="space-y-4">
+                        <!-- Level -->
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-info-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-layer-group text-info-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600">Niveau</p>
+                                <p class="font-medium text-gray-900">{{ classe.level }}</p>
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        {% if classe.description %}
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-align-left text-gray-600 text-sm"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm text-gray-600">Description</p>
+                                <p class="text-gray-700">{{ classe.description|truncatewords:20 }}</p>
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <!-- Students Count -->
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-primary-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-user-graduate text-primary-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600">Étudiants</p>
+                                <p class="font-medium text-gray-900">{{ classe.student_set.count }}</p>
+                            </div>
+                        </div>
+
+                        <!-- Creation Date -->
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-success-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-calendar text-success-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600">Créée le</p>
+                                <p class="font-medium text-gray-900">{{ classe.created_at|date:"d/m/Y" }}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex space-x-3 pt-4 border-t border-gray-200">
+                        <a href="{% url 'core:classe_detail' classe.pk %}"
+                            class="flex-1 flex items-center justify-center px-3 py-2 bg-primary-50 text-primary-700 rounded-lg hover:bg-primary-100 transition-colors duration-200">
+                            <i class="fas fa-eye mr-2"></i>
+                            Voir détails
+                        </a>
+                        <a href="{% url 'core:classe_edit' classe.pk %}"
+                            class="flex-1 flex items-center justify-center px-3 py-2 bg-warning-50 text-warning-700 rounded-lg hover:bg-warning-100 transition-colors duration-200">
+                            <i class="fas fa-edit mr-2"></i>
+                            Modifier
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-12">
+            <i class="fas fa-school text-6xl text-gray-300 mb-4"></i>
+            <h3 class="text-lg font-medium text-gray-900 mb-2">Aucune classe trouvée</h3>
+            <p class="text-gray-500">Commencez par créer votre première classe</p>
+            <a href="{% url 'core:classe_add' %}"
+                class="mt-4 inline-flex items-center px-4 py-2 bg-info-600 border border-transparent rounded-lg text-white font-medium hover:bg-info-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-info-500">
+                <i class="fas fa-plus mr-2"></i>
+                Créer une classe
+            </a>
+        </div>
+        {% endif %}
+
+        <!-- Statistics -->
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div class="bg-white p-6 rounded-lg shadow">
+                <div class="flex items-center">
+                    <div class="p-3 bg-info-100 rounded-lg">
+                        <i class="fas fa-school text-info-600"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Total Classes</p>
+                        <p class="text-2xl font-bold text-gray-900">{{ classes.count }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow">
+                <div class="flex items-center">
+                    <div class="p-3 bg-primary-100 rounded-lg">
+                        <i class="fas fa-user-graduate text-primary-600"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Total Étudiants</p>
+                        <p class="text-2xl font-bold text-gray-900">
+                            {{ total_students }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow">
+                <div class="flex items-center">
+                    <div class="p-3 bg-success-100 rounded-lg">
+                        <i class="fas fa-layer-group text-success-600"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Niveaux</p>
+                        <p class="text-2xl font-bold text-gray-900">{{ classes|length }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow">
+                <div class="flex items-center">
+                    <div class="p-3 bg-warning-100 rounded-lg">
+                        <i class="fas fa-chart-line text-warning-600"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Moyenne/Classe</p>
+                        <p class="text-2xl font-bold text-gray-900">
+                            {% if classes.count > 0 %}
+                            {% widthratio classes.count students.count 1 %}
+                            {% else %}
+                            0
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

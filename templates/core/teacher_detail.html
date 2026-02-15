@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+
+{% block title %}Détails du Professeur - {{ teacher.user.get_full_name }}{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <!-- Header -->
+    <div class="mb-8 flex items-center justify-between">
+        <div>
+            <h1 class="text-3xl font-bold text-secondary-900">{{ teacher.user.get_full_name }}</h1>
+            <p class="text-secondary-500 mt-2">Détails du professeur</p>
+        </div>
+        <a href="{% url 'core:teacher_list' %}"
+            class="inline-flex items-center px-4 py-2 bg-white border border-secondary-300 rounded-lg text-sm font-medium text-secondary-700 hover:bg-secondary-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 shadow-sm transition-colors">
+            <i class="fas fa-arrow-left mr-2"></i> Retour
+        </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Main Info Card -->
+        <div class="md:col-span-1">
+            <div class="glass-effect rounded-2xl p-6 shadow-xl h-full">
+                <div class="flex flex-col items-center text-center">
+                    <div
+                        class="w-24 h-24 bg-gradient-to-br from-primary-400 to-primary-600 rounded-full flex items-center justify-center text-white text-3xl font-bold mb-4 shadow-lg">
+                        {{ teacher.user.username|make_list|first|upper }}
+                    </div>
+                    <h2 class="text-xl font-bold text-secondary-900">{{ teacher.user.get_full_name }}</h2>
+                    <p class="text-primary-600 font-medium">Professeur</p>
+
+                    <div class="w-full mt-6 space-y-4 text-left">
+                        <div class="flex items-center text-secondary-600">
+                            <div class="w-8 flex-shrink-0 flex justify-center">
+                                <i class="fas fa-id-card text-primary-500"></i>
+                            </div>
+                            <span class="text-sm ml-2">{{ teacher.employee_number }}</span>
+                        </div>
+                        <div class="flex items-center text-secondary-600">
+                            <div class="w-8 flex-shrink-0 flex justify-center">
+                                <i class="fas fa-envelope text-primary-500"></i>
+                            </div>
+                            <span class="text-sm ml-2">{{ teacher.user.email }}</span>
+                        </div>
+                        <div class="flex items-center text-secondary-600">
+                            <div class="w-8 flex-shrink-0 flex justify-center">
+                                <i class="fas fa-phone text-primary-500"></i>
+                            </div>
+                            <span class="text-sm ml-2">{{ teacher.user.phone|default:"Non renseigné" }}</span>
+                        </div>
+                        <div class="flex items-center text-secondary-600">
+                            <div class="w-8 flex-shrink-0 flex justify-center">
+                                <i class="fas fa-map-marker-alt text-primary-500"></i>
+                            </div>
+                            <span class="text-sm ml-2">{{ teacher.user.address|default:"Non renseigné" }}</span>
+                        </div>
+                        <div class="flex items-center text-secondary-600">
+                            <div class="w-8 flex-shrink-0 flex justify-center">
+                                <i class="fas fa-calendar-alt text-primary-500"></i>
+                            </div>
+                            <span class="text-sm ml-2">Recruté le {{ teacher.hire_date|date:"d/m/Y" }}</span>
+                        </div>
+                    </div>
+
+                    {% if user.user_type == 'admin' %}
+                    <div class="mt-8 flex space-x-3 w-full">
+                        <a href="{% url 'core:teacher_edit' teacher.pk %}"
+                            class="flex-1 bg-primary-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary-700 transition-colors text-center shadow-lg shadow-primary-500/30">
+                            <i class="fas fa-edit mr-2"></i> Modifier
+                        </a>
+                        <a href="{% url 'core:teacher_delete' teacher.pk %}"
+                            class="flex-1 bg-white text-danger-600 border border-danger-200 px-4 py-2 rounded-lg text-sm font-medium hover:bg-danger-50 transition-colors text-center">
+                            <i class="fas fa-trash mr-2"></i> Supprimer
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Details Column -->
+        <div class="md:col-span-2 space-y-6">
+            <!-- Subjects Card -->
+            <div class="glass-effect rounded-2xl p-6 shadow-xl">
+                <h3 class="text-lg font-bold text-secondary-900 mb-4 flex items-center">
+                    <span
+                        class="w-8 h-8 rounded-lg bg-primary-100 text-primary-600 flex items-center justify-center mr-3">
+                        <i class="fas fa-book"></i>
+                    </span>
+                    Matières enseignées
+                </h3>
+
+                {% if teacher.subjects.all %}
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {% for subject in teacher.subjects.all %}
+                    <div
+                        class="bg-white/50 rounded-xl p-4 border border-secondary-100 hover:border-primary-200 transition-colors">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-semibold text-secondary-900">{{ subject.name }}</h4>
+                                <p class="text-xs text-secondary-500 mt-1">Code: {{ subject.code }}</p>
+                            </div>
+                            <span class="px-2 py-1 bg-primary-50 text-primary-700 rounded-md text-xs font-medium">
+                                Coeff. {{ subject.coefficient }}
+                            </span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-8 text-secondary-500 bg-secondary-50/50 rounded-xl">
+                    <i class="fas fa-book-open text-4xl mb-3 opacity-30"></i>
+                    <p>Aucune matière assignée pour le moment.</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Classes Card -->
+            <div class="glass-effect rounded-2xl p-6 shadow-xl">
+                <h3 class="text-lg font-bold text-secondary-900 mb-4 flex items-center">
+                    <span
+                        class="w-8 h-8 rounded-lg bg-primary-100 text-primary-600 flex items-center justify-center mr-3">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </span>
+                    Classes assignées
+                </h3>
+
+                {% if teacher.classes.all %}
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {% for classe in teacher.classes.all %}
+                    <a href="{% url 'core:classe_detail' classe.pk %}" class="block group">
+                        <div
+                            class="bg-white/50 rounded-xl p-4 border border-secondary-100 group-hover:border-primary-400 group-hover:shadow-md transition-all duration-300">
+                            <div class="flex items-center justify-between">
+                                <h4
+                                    class="font-semibold text-secondary-900 group-hover:text-primary-700 transition-colors">
+                                    {{ classe.name }}</h4>
+                                <i
+                                    class="fas fa-chevron-right text-secondary-400 group-hover:text-primary-500 transition-colors text-xs"></i>
+                            </div>
+                            <p class="text-sm text-secondary-600 mt-1">{{ classe.level }}</p>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-8 text-secondary-500 bg-secondary-50/50 rounded-xl">
+                    <i class="fas fa-users text-4xl mb-3 opacity-30"></i>
+                    <p>Aucune classe assignée pour le moment.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
